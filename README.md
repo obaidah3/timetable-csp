@@ -529,7 +529,125 @@ ID,Day,StartTime,EndTime
 **⚙️ CBC Solver**: COIN-OR Branch and Cut - open-source MIP solver
 
 ---
+## 🧠 Why This Is *Not* a Classical CSP
 
+Although the university course timetabling problem is fundamentally a **Constraint Satisfaction Problem (CSP)**, the implemented solution intentionally **does not use a classical CSP solving approach** (e.g., backtracking with constraint propagation). Instead, it adopts an **Integer Linear Programming (ILP)** formulation. This section clarifies the rationale behind this design choice.
+
+---
+
+### 1️⃣ Presence of Optimization (Not Just Feasibility)
+
+A **classical CSP** focuses on *feasibility*:
+
+> Find **any** assignment that satisfies all constraints.
+
+However, the timetabling problem addressed in this system requires **optimization**, not mere feasibility. In addition to mandatory (hard) constraints, the system must:
+
+* Minimize instructor dissatisfaction
+* Reduce schedule gaps for students
+* Avoid long consecutive teaching periods
+* Balance daily workloads
+
+These requirements introduce **soft constraints with different priorities**, which classical CSPs do not natively support.
+
+➡️ Therefore, the problem is more accurately classified as a:
+
+> **Constraint Optimization Problem (COP)** or **Weighted CSP (WCSP)**
+
+ILP naturally supports this through an **objective function with weighted penalties**.
+
+---
+
+### 2️⃣ Difficulty of Modeling Soft Constraints in Classical CSP
+
+In classical CSP frameworks:
+
+* Constraints are typically **hard**
+* Violations are not allowed
+* Preferences require complex workarounds (e.g., reified constraints, lexicographic optimization)
+
+In contrast, ILP allows:
+
+* Direct modeling of soft constraints as linear penalty terms
+* Explicit prioritization via weights
+* A single unified objective function
+
+Example from the system:
+
+```
+Minimize: 
+  20 × (3+ consecutive periods)
++ 15 × (schedule gaps)
++ 10 × (non-preferred slots)
+```
+
+Such weighted trade-offs are **far more natural and scalable in ILP** than in classical CSP solvers.
+
+---
+
+### 3️⃣ Scalability and Performance Considerations
+
+The problem instance includes:
+
+* Tens of thousands of binary decision variables
+* Thousands of global constraints (room, instructor, section conflicts)
+* Complex time-continuity requirements
+
+Classical CSP solvers relying on backtracking may suffer from:
+
+* Exponential search space explosion
+* Heavy reliance on heuristic tuning
+* Difficulty proving optimality
+
+ILP solvers (e.g., CBC):
+
+* Use branch-and-bound and cutting planes
+* Exploit linear relaxations for pruning
+* Provide **optimality bounds and guarantees** (within tolerance)
+
+➡️ This makes ILP more suitable for **medium-to-large real-world instances**.
+
+---
+
+### 4️⃣ Explicit Mathematical Transparency
+
+Another limitation of classical CSP approaches is the lack of a unified mathematical representation.
+
+By contrast, ILP provides:
+
+* Explicit linear equations for each constraint
+* Clear separation between feasibility (constraints) and quality (objective)
+* Easier validation, debugging, and academic explanation
+
+This transparency is especially important for:
+
+* Technical reports
+* Academic evaluation
+* Future extensibility (adding/removing constraints)
+
+---
+
+### 5️⃣ Summary of the Distinction
+
+| Aspect           | Classical CSP               | This System                        |
+| ---------------- | --------------------------- | ---------------------------------- |
+| Goal             | Find any feasible solution  | Find the *best* feasible solution  |
+| Soft constraints | Not native                  | Fully supported via penalties      |
+| Optimization     | ❌                           | ✅                                  |
+| Scalability      | Limited for large instances | Strong for medium–large instances  |
+| Solver feedback  | Feasible / Infeasible       | Optimal / Near-optimal with bounds |
+
+---
+
+### 📌 Final Classification
+
+> **The problem is inherently a CSP, but due to the presence of soft constraints, optimization objectives, and scalability requirements, it is modeled and solved as a Constraint Optimization Problem using an Integer Linear Programming formulation rather than a classical CSP approach.**
+
+This design choice ensures higher solution quality, better scalability, and clearer mathematical rigor suitable for production-level university timetabling systems
+
+
+
+---
 ## 📄 Document Metadata
 
 **📌 Version**: 1.2  
