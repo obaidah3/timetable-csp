@@ -424,111 +424,6 @@ Minimize: ∑ y[section, day]
    - Learn common scheduling patterns
 
 ---
-
-## 12. 🎉 Conclusion
-
-### 12.1 Summary 📝
-The implemented ILP-based timetabling system successfully:
-- ✅ Handles realistic university scheduling scenarios
-- ✅ Satisfies all critical hard constraints
-- ✅ Optimizes for instructor and student preferences
-- ✅ Generates professional, ready-to-use outputs
-- ✅ Validates solution quality automatically
-
-### 12.2 Overall Assessment 🏆
-
-**Strengths**: 💪
-- 📐 Robust mathematical foundation
-- ⚡ Automated end-to-end workflow
-- 🎯 High-quality, interpretable schedules
-
-**Areas for Improvement**: 🔧
-- 🍽️ Lunch break enforcement
-- 📏 Exact gap minimization
-- 📈 Scalability beyond 500 sessions
-
-**Verdict**: ⭐⭐⭐⭐⭐ **Excellent for production use** with recommended enhancements for specific institutional requirements.
-
----
-
-## 13. 🖥️ Technical Specifications
-
-### 13.1 System Requirements 💻
-```
-Python:          3.10+ 🐍
-RAM:             4GB minimum, 8GB recommended 💾
-Processor:       Dual-core 2.0GHz+ ⚡
-Storage:         50MB for code + data 💿
-OS:              Windows, macOS, Linux (platform-independent) 🌐
-```
-
-### 13.2 Deployment Instructions 🚀
-
-**Step 1**: Install dependencies 📦
-```bash
-pip install pandas pulp openpyxl
-```
-
-**Step 2**: Prepare data files 📁
-- ✅ Ensure all 7 CSV/XLSX files are in `/content/sample_data/`
-- ✅ Validate column names match specifications
-
-**Step 3**: Execute ▶️
-```bash
-python timetable_optimizer.py
-```
-
-**Step 4**: Retrieve outputs 📤
-- 📋 CSV: `/content/sample_data/final_timetable.csv`
-- 📊 Excel: `timetable_*.xlsx` (working directory)
-
-### 13.3 Testing Checklist ✅
-- ☑️ All data files load without errors
-- ☑️ Session generation produces expected count
-- ☑️ Solver finds feasible solution
-- ☑️ No hard constraint violations
-- ☑️ Excel files open correctly
-- ☑️ Quality report shows acceptable metrics
-
----
-
-## 📎 Appendix A: Sample Data Formats
-
-### A.1 Courses.csv 📚
-```csv
-CourseID,CourseName,Lecture,Lab,Lab_Type
-CS101,Introduction to Programming,2,1,Computer
-CS201,Data Structures,2,1,Computer
-MATH101,Calculus I,3,0,
-```
-
-### A.2 TimeSlots.csv ⏰
-```csv
-ID,Day,StartTime,EndTime
-1,Sunday,9:00 AM,10:30 AM
-2,Sunday,10:45 AM,12:15 PM
-3,Sunday,12:30 PM,2:00 PM
-4,Sunday,2:15 PM,3:45 PM
-...
-```
-
----
-
-## 📖 Appendix B: Glossary
-
-**🔒 Hard Constraint**: Requirement that must be satisfied (violation = infeasible solution)
-
-**🎯 Soft Constraint**: Preference to optimize (violation = penalty cost)
-
-**🧮 ILP**: Integer Linear Programming - optimization with integer decision variables
-
-**📋 Session**: Teaching instance (lecture or lab) for specific sections
-
-**🎲 Option**: Valid combination of (time slots, room, instructor) for a session
-
-**⚙️ CBC Solver**: COIN-OR Branch and Cut - open-source MIP solver
-
----
 ## 🧠 Why This Is *Not* a Classical CSP
 
 Although the university course timetabling problem is fundamentally a **Constraint Satisfaction Problem (CSP)**, the implemented solution intentionally **does not use a classical CSP solving approach** (e.g., backtracking with constraint propagation). Instead, it adopts an **Integer Linear Programming (ILP)** formulation. This section clarifies the rationale behind this design choice.
@@ -644,6 +539,111 @@ This transparency is especially important for:
 > **The problem is inherently a CSP, but due to the presence of soft constraints, optimization objectives, and scalability requirements, it is modeled and solved as a Constraint Optimization Problem using an Integer Linear Programming formulation rather than a classical CSP approach.**
 
 This design choice ensures higher solution quality, better scalability, and clearer mathematical rigor suitable for production-level university timetabling systems
+
+---
+## 12. 🎉 Conclusion
+
+### 12.1 Summary 📝
+The implemented ILP-based timetabling system successfully:
+- ✅ Handles realistic university scheduling scenarios
+- ✅ Satisfies all critical hard constraints
+- ✅ Optimizes for instructor and student preferences
+- ✅ Generates professional, ready-to-use outputs
+- ✅ Validates solution quality automatically
+
+### 12.2 Overall Assessment 🏆
+
+**Strengths**: 💪
+- 📐 Robust mathematical foundation
+- ⚡ Automated end-to-end workflow
+- 🎯 High-quality, interpretable schedules
+
+**Areas for Improvement**: 🔧
+- 🍽️ Lunch break enforcement
+- 📏 Exact gap minimization
+- 📈 Scalability beyond 500 sessions
+
+**Verdict**: ⭐⭐⭐⭐⭐ **Excellent for production use** with recommended enhancements for specific institutional requirements.
+
+---
+
+## 13. 🖥️ Technical Specifications
+
+### 13.1 System Requirements 💻
+```
+Python:          3.10+ 🐍
+RAM:             4GB minimum, 8GB recommended 💾
+Processor:       Dual-core 2.0GHz+ ⚡
+Storage:         50MB for code + data 💿
+OS:              Windows, macOS, Linux (platform-independent) 🌐
+```
+
+### 13.2 Deployment Instructions 🚀
+
+**Step 1**: Install dependencies 📦
+```bash
+pip install pandas pulp openpyxl
+```
+
+**Step 2**: Prepare data files 📁
+- ✅ Ensure all 7 CSV/XLSX files are in `/content/sample_data/`
+- ✅ Validate column names match specifications
+
+**Step 3**: Execute ▶️
+```bash
+python timetable_optimizer.py
+```
+
+**Step 4**: Retrieve outputs 📤
+- 📋 CSV: `/content/sample_data/final_timetable.csv`
+- 📊 Excel: `timetable_*.xlsx` (working directory)
+
+### 13.3 Testing Checklist ✅
+- ☑️ All data files load without errors
+- ☑️ Session generation produces expected count
+- ☑️ Solver finds feasible solution
+- ☑️ No hard constraint violations
+- ☑️ Excel files open correctly
+- ☑️ Quality report shows acceptable metrics
+
+---
+
+## 📎 Appendix A: Sample Data Formats
+
+### A.1 Courses.csv 📚
+```csv
+CourseID,CourseName,Lecture,Lab,Lab_Type
+CS101,Introduction to Programming,2,1,Computer
+CS201,Data Structures,2,1,Computer
+MATH101,Calculus I,3,0,
+```
+
+### A.2 TimeSlots.csv ⏰
+```csv
+ID,Day,StartTime,EndTime
+1,Sunday,9:00 AM,10:30 AM
+2,Sunday,10:45 AM,12:15 PM
+3,Sunday,12:30 PM,2:00 PM
+4,Sunday,2:15 PM,3:45 PM
+...
+```
+
+---
+
+## 📖 Appendix B: Glossary
+
+**🔒 Hard Constraint**: Requirement that must be satisfied (violation = infeasible solution)
+
+**🎯 Soft Constraint**: Preference to optimize (violation = penalty cost)
+
+**🧮 ILP**: Integer Linear Programming - optimization with integer decision variables
+
+**📋 Session**: Teaching instance (lecture or lab) for specific sections
+
+**🎲 Option**: Valid combination of (time slots, room, instructor) for a session
+
+**⚙️ CBC Solver**: COIN-OR Branch and Cut - open-source MIP solver
+
 
 
 
